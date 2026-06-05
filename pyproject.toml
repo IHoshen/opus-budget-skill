@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opus-budget-skill"
+version = "0.1.0"
+description = "Cost-aware, prompt-caching-aware budget optimizer for Claude Opus 4.8."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Itamar Hoshen" }]
+keywords = ["anthropic", "claude", "opus", "tokens", "cost", "prompt-caching"]
+# No required runtime dependencies — the library is standard-library only.
+# The Anthropic SDK is an optional, caller-provided client (imported lazily),
+# so it is intentionally NOT declared here.
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
